@@ -1,0 +1,28 @@
+Add an item matching Config.Documents.ItemName (default: tow_impound_document).
+
+--- ox_inventory (data/items.lua example) ---
+['tow_impound_document'] = {
+  label = 'Tow case document',
+  weight = 15,
+  stack = false,
+  close = true,
+  consume = 0,
+  description = 'Printed impound / repo paperwork',
+},
+
+--- qb-core shared/items.lua example ---
+['tow_impound_document'] = {
+  ['name'] = 'tow_impound_document',
+  ['label'] = 'Tow case document',
+  ['weight'] = 15,
+  ['type'] = 'item',
+  ['image'] = 'tow_document.png',
+  ['unique'] = true,
+  ['useable'] = true,
+  ['shouldClose'] = true,
+  ['combinable'] = nil,
+  ['description'] = 'Printed impound / repo paperwork'
+},
+
+--- ESX (database items / limit inventory) ---
+Register the item name in your items table or use ox_inventory with ESX.

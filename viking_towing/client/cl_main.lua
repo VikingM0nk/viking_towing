@@ -1,0 +1,1 @@
+--[[ Intentionally minimal: primary interaction loops live in cl_impound_flow.lua and cl_release.lua ]]

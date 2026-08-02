@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viking Tow Tablet</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="viking-tablet" class="tablet-container">
+        <header>
+            <div class="logo">VIKING<span>TOW</span></div>
+            <div class="header-right">
+                <div class="status-indicator">UNIT: <span id="unit-id">TOW-01</span></div>
+                <button id="close-tablet" class="close-btn" type="button" aria-label="Close">X</button>
+            </div>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-target="dispatch">DISPATCH</button>
+            <button class="nav-btn" data-target="bounty">BOUNTY LIST</button>
+            <button class="nav-btn" data-target="impound">IMPOUND LOG</button>
+            <button class="nav-btn" data-target="documents" id="nav-documents">DOCUMENTS</button>
+            <button class="nav-btn" data-target="status">SYSTEM</button>
+        </nav>
+
+        <main id="content-area">
+            <section id="dispatch" class="tab-content active">
+                <h3>ACTIVE CALLOUTS</h3>
+                <div id="call-list" class="list-container"></div>
+                <div class="evidence-card" id="evidence-dispatch">
+                    <h4>SCENE &amp; DAMAGE (STILLS)</h4>
+                    <p class="sub">Use the camera before you clear a call. Still images are required to close an impound file when you book a vehicle in.</p>
+                    <div class="photo-toolbar">
+                        <button class="btn-accept" type="button" id="btn-capture">CAPTURE</button>
+                        <button class="btn-tactical" type="button" id="btn-photos-clear">CLEAR ROLL</button>
+                    </div>
+                    <div id="photo-strip" class="photo-strip" aria-label="Photo roll"></div>
+                </div>
+            </section>
+
+            <section id="bounty" class="tab-content">
+                <h3>REPOSSESSION TARGETS</h3>
+                <div id="bounty-list" class="list-container"></div>
+            </section>
+
+            <section id="impound" class="tab-content">
+                <h3>IMPOUND DESK</h3>
+                <div id="impound-session" class="evidence-card evidence-impound" style="display: none;">
+                    <h4>INTAKE</h4>
+                    <p class="sub" id="impound-lot-line">—</p>
+                    <p class="sub" id="impound-plate-line">—</p>
+                    <div class="photo-toolbar">
+                        <button class="btn-accept" type="button" id="btn-impound-capture">CAPTURE</button>
+                        <button class="btn-tactical" type="button" id="btn-impound-clear">CLEAR ROLL</button>
+                    </div>
+                    <div id="impound-photo-strip" class="photo-strip" aria-label="Impound photos"></div>
+                    <label class="field-label" for="impound-notes">NOTES (OPTIONAL)</label>
+                    <textarea id="impound-notes" class="tactical-text" rows="3" placeholder="VIN / damage / special conditions…" spellcheck="false"></textarea>
+                    <div class="submit-bar">
+                        <button class="btn-accept" type="button" id="btn-impound-submit">SUBMIT &amp; COMPLETE</button>
+                    </div>
+                </div>
+                <h3>IMPOUND / REPO LEDGER</h3>
+                <div id="impound-list" class="list-container"></div>
+            </section>
+
+            <section id="documents" class="tab-content">
+                <h3>CASE DOCUMENTS</h3>
+                <div id="doc-integration" class="integration-panel sub"></div>
+                <div class="doc-form evidence-card">
+                    <label class="field-label" for="doc-type">REPORT TYPE</label>
+                    <select id="doc-type" class="tactical-select">
+                        <option value="impound">Impound</option>
+                        <option value="repo">Repossession</option>
+                        <option value="field">Field damage</option>
+                        <option value="admin">Administrative</option>
+                    </select>
+                    <label class="field-label" for="doc-plate">PLATE (OPTIONAL)</label>
+                    <input id="doc-plate" class="tactical-input" type="text" maxlength="12" placeholder="ABC123" spellcheck="false" />
+                    <label class="field-label" for="doc-title">TITLE</label>
+                    <input id="doc-title" class="tactical-input" type="text" maxlength="128" placeholder="Short reference" spellcheck="false" />
+                    <label class="field-label" for="doc-body">NARRATIVE</label>
+                    <textarea id="doc-body" class="tactical-text" rows="8" placeholder="Condition, custody chain, lien notes…" spellcheck="false"></textarea>
+                    <label class="field-label" for="doc-bill">BILL AMOUNT ($)</label>
+                    <input id="doc-bill" class="tactical-input" type="number" min="0" step="1" value="0" />
+                    <label class="field-check">
+                        <input id="doc-bill-owner" type="checkbox" />
+                        Charge registered plate owner (online bank debit or detected billing script)
+                    </label>
+                    <div class="submit-bar">
+                        <button class="btn-accept" type="button" id="btn-doc-print">PRINT TO INVENTORY</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="status" class="tab-content">
+                <h3>SYSTEM</h3>
+                <p class="sub">Viking Towing C3: tow calls, repossession, and lot evidence are tied to the same case file. Use <strong>CAPTURE</strong> for damage and <strong>IMPOUND DESK</strong> to book a vehicle in with the required stills.</p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="connection">SECURE LINK</div>
+            <div class="time" id="tablet-clock">--:--</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
